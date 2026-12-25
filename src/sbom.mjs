@@ -103,7 +103,7 @@ export function generateCycloneDxSbom(graph, options = {}) {
           {
             type: "application",
             name: "bundle-bloat-detective",
-            version: options.toolVersion || "1.0.0",
+            version: options.toolVersion || "1.1.0",
             author: "Mian Muhammad Athar",
           },
         ],

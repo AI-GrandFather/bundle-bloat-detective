@@ -11,6 +11,16 @@ Runs on plain **Node.js 20+** with zero external npm packages, zero network call
 
 ---
 
+![Terminal demo of bundle-bloat-detective](docs/demo.svg)
+
+Run it without cloning or installing (Node.js 20 or newer):
+
+```bash
+npx github:AI-GrandFather/bundle-bloat-detective audit
+```
+
+[What changed in the latest version](CHANGELOG.md)
+
 ## Why
 
 Modern JavaScript lockfiles silently accumulate three classes of risk:

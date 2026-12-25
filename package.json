@@ -1,6 +1,6 @@
 {
   "name": "bundle-bloat-detective",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-dependency JS/TS/Node dependency graph, duplicate-package bloat analyzer, SPDX license auditor, supply-chain & typosquatting scanner, and CycloneDX 1.5 SBOM generator.",
   "type": "module",
   "main": "./src/index.mjs",
@@ -37,5 +37,12 @@
   "homepage": "https://github.com/AI-GrandFather/bundle-bloat-detective#readme",
   "bugs": {
     "url": "https://github.com/AI-GrandFather/bundle-bloat-detective/issues"
-  }
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ]
 }

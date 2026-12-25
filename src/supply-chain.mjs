@@ -1,3 +1,5 @@
+import { POPULAR_PACKAGES } from "./popular-packages.mjs";
+
 export const TOP_NPM_PACKAGES = [
   "lodash", "express", "axios", "react", "react-dom", "chalk", "commander", "typescript",
   "webpack", "vite", "esbuild", "next", "tailwindcss", "zod", "prisma", "mongoose",
@@ -107,7 +109,7 @@ function normalizeHomoglyphs(name) {
 export function detectTyposquat(pkgName) {
   if (!pkgName || pkgName.startsWith("@")) return null;
   const lower = pkgName.toLowerCase();
-  if (TOP_NPM_SET.has(lower)) return null;
+  if (TOP_NPM_SET.has(lower) || POPULAR_PACKAGES.has(lower)) return null;
   if (lower.length < 4) return null;
 
   const normCandidate = normalizeHomoglyphs(lower);
@@ -171,7 +173,7 @@ export function scanSupplyChain(graph) {
         } else {
           findings.push({
             rule: "install-script",
-            severity: "medium",
+            severity: POPULAR_PACKAGES.has(node.name) ? "low" : "medium",
             packageId: node.id,
             packageName: node.name,
             version: node.version,
@@ -183,7 +185,7 @@ export function scanSupplyChain(graph) {
     } else if (node.hasInstallScript) {
       findings.push({
         rule: "install-script",
-        severity: "medium",
+        severity: POPULAR_PACKAGES.has(node.name) ? "low" : "medium",
         packageId: node.id,
         packageName: node.name,
         version: node.version,
@@ -196,7 +198,8 @@ export function scanSupplyChain(graph) {
     if (typo) {
       findings.push({
         rule: "typosquatting",
-        severity: typo.distance === 1 ? "critical" : "high",
+        // A look-alike name is a reason to check, not proof of malware.
+        severity: typo.distance === 1 ? "high" : "medium",
         packageId: node.id,
         packageName: node.name,
         version: node.version,
@@ -303,10 +306,11 @@ export function scanSupplyChain(graph) {
 
 export function computeHealthScore(bloat, licenses, supplyChain) {
   let score = 100;
+  // Low and medium findings are capped so a large but ordinary tree cannot score near zero.
   score -= supplyChain.counts.critical * 22;
   score -= supplyChain.counts.high * 10;
-  score -= supplyChain.counts.medium * 4;
-  score -= supplyChain.counts.low * 1;
+  score -= Math.min(20, supplyChain.counts.medium * 4);
+  score -= Math.min(8, supplyChain.counts.low);
   score -= licenses.violations.length * 10;
   score -= Math.min(18, bloat.duplicatePackageNames * 3);
   score -= Math.min(15, bloat.circularDependencies.length * 5);
