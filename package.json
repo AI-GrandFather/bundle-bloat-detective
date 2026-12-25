@@ -1,0 +1,41 @@
+{
+  "name": "bundle-bloat-detective",
+  "version": "1.0.0",
+  "description": "Zero-dependency JS/TS/Node dependency graph, duplicate-package bloat analyzer, SPDX license auditor, supply-chain & typosquatting scanner, and CycloneDX 1.5 SBOM generator.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "bloat-detective": "./bin/bloat-detective.mjs"
+  },
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "sbom",
+    "cyclonedx",
+    "supply-chain-security",
+    "npm-audit",
+    "dependency-graph",
+    "bundle-size",
+    "spdx",
+    "license-checker",
+    "typosquatting",
+    "nodejs"
+  ],
+  "author": "Mian Muhammad Athar <athar@atharbuilds.com> (https://atharbuilds.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AI-GrandFather/bundle-bloat-detective.git"
+  },
+  "homepage": "https://github.com/AI-GrandFather/bundle-bloat-detective#readme",
+  "bugs": {
+    "url": "https://github.com/AI-GrandFather/bundle-bloat-detective/issues"
+  }
+}
