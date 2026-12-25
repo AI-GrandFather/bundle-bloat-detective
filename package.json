@@ -8,7 +8,7 @@
     ".": "./src/index.mjs"
   },
   "bin": {
-    "bloat-detective": "./bin/bloat-detective.mjs"
+    "bloat-detective": "bin/bloat-detective.mjs"
   },
   "scripts": {
     "test": "node test/run.mjs"
@@ -32,7 +32,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AI-GrandFather/bundle-bloat-detective.git"
+    "url": "git+https://github.com/AI-GrandFather/bundle-bloat-detective.git"
   },
   "homepage": "https://github.com/AI-GrandFather/bundle-bloat-detective#readme",
   "bugs": {
