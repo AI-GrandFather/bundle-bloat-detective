@@ -1,5 +1,10 @@
 # bundle-bloat-detective
 
+[![CI](https://github.com/AI-GrandFather/bundle-bloat-detective/actions/workflows/ci.yml/badge.svg)](https://github.com/AI-GrandFather/bundle-bloat-detective/actions/workflows/ci.yml)
+[![Node](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen)](https://nodejs.org/)
+[![Dependencies](https://img.shields.io/badge/dependencies-0-blue)](./package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](./LICENSE)
+
 Zero-dependency JS/TS/Node dependency graph analyzer, duplicate-package bloat detective, SPDX license policy auditor, supply-chain & typosquatting scanner, and **CycloneDX 1.5 SBOM** generator.
 
 Runs on plain **Node.js 20+** with zero external npm packages, zero network calls, and zero SaaS keys.
